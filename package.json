@@ -35,7 +35,6 @@
 		"typescript": "^5.9.3"
 	},
 	"dependencies": {
-		"cors": "^2.8.5",
 		"dotenv": "^17.2.3",
 		"express": "^5.2.1",
 		"helmet": "^8.1.0",
