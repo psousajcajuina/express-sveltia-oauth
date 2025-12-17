@@ -1,9 +1,16 @@
 import { z } from 'zod';
+import dotenv from 'dotenv';
+import { logger } from './logger';
+
+if (process.env.NODE_ENV !== 'production') {
+	dotenv.config();
+	logger.info('[env] .env carregado');
+}
 
 const envSchema = z
 	.object({
 		// Server config
-		NODE_ENV: z.enum(['development', 'production', 'test']).default('development'),
+		NODE_ENV: z.enum(['development', 'production', 'test', 'preview']).default('development'),
 		HOST: z.string().default('localhost'),
 		PORT: z.coerce.number().default(3000),
 
