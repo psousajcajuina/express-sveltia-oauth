@@ -20,7 +20,7 @@ pipelines:
           script:
             - *setup-pnpm
             - pnpm -v
-            - pnpm install
+            - pnpm install --dev
             - pnpm check
             - pnpm package
           artifacts:
