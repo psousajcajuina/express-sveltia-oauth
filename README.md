@@ -18,26 +18,32 @@ api/
 ## 🎯 Arquivos Principais
 
 ### `index.ts` - Cloudflare Workers
+
 Arquivo principal para deploy no Cloudflare Workers. Usa Express.js com `httpServerHandler` para compatibilidade com o runtime do Cloudflare.
 
 **Características:**
+
 - Express.js rodando no Cloudflare Workers
 - Endpoints OAuth delegados ao handler
 - Health check endpoint
 - Compilado para `dist/index.js`
 
 ### `handler.ts` - OAuth Handler
+
 Contém toda a lógica OAuth para GitHub e GitLab. É utilizado tanto pelo `index.ts` (Workers) quanto pelo `standalone.ts` (Docker/local).
 
 **Providers suportados:**
+
 - ✅ GitHub
 - ✅ GitLab
 - ⏳ Bitbucket (em desenvolvimento)
 
 ### `standalone.ts` - Servidor Standalone
+
 Servidor Express para desenvolvimento local ou execução em Docker. Adapta as requisições Express para o formato do Worker handler.
 
 **Características:**
+
 - Logger com Pino
 - Health check em `/health`
 - Suporte a variáveis de ambiente locais
@@ -106,6 +112,7 @@ INSECURE_COOKIES=1
 ## 🌐 Endpoints
 
 ### OAuth
+
 - `GET /auth` - Inicia o fluxo OAuth
 - `GET /oauth/auth` - Alias para `/auth`
 - `GET /oauth/authorize` - Alias para `/auth`
@@ -113,6 +120,7 @@ INSECURE_COOKIES=1
 - `GET /oauth/redirect` - Alias para `/callback`
 
 ### Utilitários
+
 - `GET /health` - Health check
 - `GET /` - Informações da API
 
